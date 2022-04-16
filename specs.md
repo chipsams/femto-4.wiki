@@ -1,3 +1,6 @@
+#### cpu
+100,000 cycles/s<br>
+most operations will cost <=1 cycle. (check [[registers]] and [[instructions]] for cost information!)
 #### sprites
 192 4x4 2bpp sprites
 #### screen
