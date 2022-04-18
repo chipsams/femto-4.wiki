@@ -1,4 +1,4 @@
-## Welcome to the femto-4 wiki!
+## Welcome to the femto-4 wiki! ![](https://github.com/chipsams/femto-4/blob/main/wiki_Images/logo_animated.gif?raw=true)
 
 femto-4 is a fantasy console & ide for said console. it comes with graphics and code editors, and is a ~~blatant rip-off~~ demake of [pico-8](https://www.lexaloffle.com/pico-8.php)! check out its mighty [[specs]], with its stunning resolution and color depth. the future is now!
 
