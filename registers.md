@@ -7,6 +7,5 @@ condition register. for the most part works like a general purpouse register, bu
 cost: 1 cycle/access<br>
 random register. as of current, returns a random integer from 0-255 (planned: return random number >=0 and <1.)
 #### stk
-stack register. reads are pops, writes are pushes. (the stack is contained within memory, `0x360 - 0x3ff`)<br>
-**stk is currently uninplemented!**
+stack register. reads are pops, writes are pushes. (the stack is contained within memory, `0x360 - 0x3ff`, with the pointer to the head at 0x35f)<br>
 
