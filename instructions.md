@@ -23,4 +23,9 @@ sets the t register according to the result of the comparison. most condition fo
 #### `plt` (plot)
 usage: `plt <r1> <r2> <r3>`<br>
 cost: 1 cycle<br>
-plots a pixel on screen at the co-ordinates r1,r2 of color r3.
+plots a pixel on screen at the co-ordinates r1,r2 of colour r3.
+#### `deb` (debug)
+usage `deb <r1>`<br>
+cost: 1 cycle<br>**warning: deb is far more taxing on your real machine due to interacting with standard output, and may thereby freeze femto!**<br>
+prints `debug: <name of register> <value of register>` to output. (project is currently configured to launch with a terminal, however this will also work if you simply launch femto from the command line)
+any standard register read/write effects will still be triggered.
