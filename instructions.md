@@ -1,4 +1,5 @@
 **all costs can be higher in the case of some [[registers]]!**
+### maths-y stuff
 #### `sub/add` (add/subtract)
 usage: `sub/add <r1> <r2> <r3>`<br>
 cost: 1 cycle<br>
@@ -8,6 +9,7 @@ r3 = r1 +/- r2
 usage: `adc <r1> <sign> <value>`<br>
 cost: 1 cycle<br>
 value can be 0-255 (outside of this range is undefined behavior).
+### conditions/jumps
 #### `jmp` (jump)
 usage: `jmp <label>`<br>
 cost: 0.5 cycles<br>
@@ -20,10 +22,20 @@ jumps to the given label assuming the `t` register is greater than zero.
 usage: `tst [!/not] <r1> <cond> <r2>`<br>
 cost: 0.5 cycles<br>
 sets the t register according to the result of the comparison. most condition formats are supported, if one is discovered to not exist then feel free to create an issue.
+### graphics/game-y stuff
+#### `stt/stat/get` (stat)
+usage: `stat <stat> <r1>`
+cost: 10 cycles<br>
+sets the value of r1 to the value of the stat. get a full list [[here|stats]]
 #### `plt` (plot)
 usage: `plt <r1> <r2> <r3>`<br>
 cost: 1 cycle<br>
 plots a pixel on screen at the co-ordinates r1,r2 of colour r3.
+#### `flp` (flip)
+usage `flp`<br>
+cost: all remaining cycles<br>
+ends the current frame. good practice to ensure that only complete frames are drawn, however if cpu goes overbudget then partial frames may still be displayed.
+### misc
 #### `deb` (debug)
 usage `deb <r1>`<br>
 cost: 1 cycle<br>**warning: deb is far more taxing on your real machine due to interacting with standard output, and may thereby freeze femto!**<br>
