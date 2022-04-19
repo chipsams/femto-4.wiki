@@ -9,7 +9,12 @@ inputs |
 `mouse_lb` | returns the state of the left mouse button as a value either 0 or 1.
 `mouse_mb` | returns the state of the middle mouse button as a value either 0 or 1.
 `mouse_rb` | returns the state of the right mouse button as a value either 0 or 1.
+drawing |
+`last_x` | returns the last drawing position used by [[lne|https://github.com/chipsams/femto-4/wiki/instructions#lne-line]], [[rct|https://github.com/chipsams/femto-4/wiki/instructions#rct-rectangle]] and [[frc|https://github.com/chipsams/femto-4/wiki/instructions#frc-filled-rectangle]]
+`last_y` | see above ^
+`print_x`| currently useless. stores the cursor for the print command.
+`print_y`| see above ^
 other |
 `cpu`| returns the remaining cpu budget for this frame.
 `stk_size`| returns the number of items on the stack.
-`peek`| returns the top of the stack.
+`stk_peek`| returns the top of the stack.
