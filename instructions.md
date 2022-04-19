@@ -28,13 +28,25 @@ sets the t register according to the result of the comparison. most condition fo
 
 ### graphics/game-y stuff
 #### `stt/stat/get` (stat)
-usage: `stat <stat> <r1>`
+usage: `stt <stat> <r1>`
 cost: 10 cycles<br>
 sets the value of r1 to the value of the stat. get a full list [[here|stats]]. this command is how all input is read, and unless i accidentally forget, there will be no hidden stats.
 #### `plt` (plot)
 usage: `plt <r1> <r2> <r3>`<br>
 cost: 1 cycle<br>
 plots a pixel on screen at the co-ordinates r1,r2 of colour r3.
+#### `lne` (line)
+usage: `lne <r1> <r2> <colour> [reset/start]`<br>
+cost: 1+w*h/64 cycles<br>
+the line draws from the last position to the current position, by putting `reset` or `start` at the end of the operation, nothing is drawn, but the last position is  still updated.
+#### `rct` (rectangle)
+usage: `rct <r1> <r2> <colour> [reset/start]`<br>
+cost: 1+w+h cycles<br>
+same behavior essentially as `lne`, draws the outline of a rectangle.
+#### `frc` (filled rectangle)
+usage: `frc <r1> <r2> <colour> [reset/start]`<br>
+cost: 1+w*h/16 cycles<br>
+same behavior as `rct`, drawing a filled rectangle.
 #### `flp` (flip)
 usage `flp`<br>
 cost: all remaining cycles<br>
