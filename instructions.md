@@ -78,11 +78,18 @@ usage: `frc <r1> <r2> <colour> [reset/start]`<br>
 cost: 1+w*h/16 cycles<br>
 same behavior as `rct`, drawing a filled rectangle.
 #### `flp` (flip)
-usage `flp`<br>
+usage: `flp`<br>
 cost: all remaining cycles<br>
 ends the current frame. good practice to ensure that only complete frames are drawn, however if cpu goes overbudget then partial frames may still be displayed.
-
-
+### memory magic
+#### `pek` (peek)
+usage: `pek <address/r> <r>`
+cost: 1 cycle
+writes into memory at the given address asan unsigned byte.
+#### `pok` (poke)
+usage: `pok <address/r> <r>`
+cost: 1 cycle
+reads from memory at the given address as an unsigned byte.
 ### misc
 #### `deb` (debug)
 usage `deb <r1>`<br>
