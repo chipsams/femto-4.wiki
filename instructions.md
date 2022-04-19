@@ -16,16 +16,46 @@ value can be 0-255 (outside of this range is undefined behavior).
 usage: `jmp <label>`<br>
 cost: 0.5 cycles<br>
 simply jumps unconditionally to execute at the given label (note that a label on an invalid line will not be tracked!)
+examples:
+draw a red diagonal line.
+```
+adc c +1
+lop:adc x +1
+plt x x c
+jmp lop
+```
 #### `cjp` (conditional jump)
 usage: `cjp <label>`<br>
 cost: 0.5 cycles<br>
 jumps to the given label assuming the `t` register is greater than zero.
+draw pixels
+draw a pattern of blue dots that is 10 dots wide and extends to the bottom of the screen:
+```
+adc a +10
+adc c +2
+lop:plt x y c
+adc x +2
+adc a -1
+tst ! a <= 0
+cjp lop
+adc x -20
+adc y +2
+jmp lop
+```
 #### `tst` (test)
 usage: `tst [!/not] <r1> <cond> <r2>`<br>
 cost: 0.5 cycles<br>
 sets the t register according to the result of the comparison. most condition formats are supported, if one is discovered to not exist then feel free to create an issue.
-
-
+examples:
+(these examples use the values a=1,b=2 and c=-4)
+```
+                #t:
+tst a > b       #0
+tst a != b      #1
+tst ! a == b    #1
+tst b > c       #1
+tst not a ~= a  #1
+```
 ### graphics/game-y stuff
 #### `stt/stat/get` (stat)
 usage: `stt <stat> <r1>`
