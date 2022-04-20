@@ -28,19 +28,19 @@ jmp lop
 usage: `cjp <label>`<br>
 cost: 0.5 cycles<br>
 jumps to the given label assuming the `t` register is greater than zero.
-draw pixels
-draw a pattern of blue dots that is 10 dots wide and extends to the bottom of the screen:
+draw a pattern 11 px wide:
 ```
-adc a +10
-adc c +2
-lop:plt x y c
-adc x +2
-adc a -1
-tst ! a <= 0
-cjp lop
-adc x -20
-adc y +2
-jmp lop
+adc a +11
+skp:flp
+adc x +1
+adc c +1
+plt x y c
+tst x < a
+cjp skp
+sub x x x
+adc y +1
+flp
+jmp skp
 ```
 #### `tst` (test)
 usage: `tst [!/not] <r1> <cond> <r2>`<br>
@@ -62,21 +62,31 @@ usage: `stt <stat> <r1>`
 cost: 10 cycles<br>
 sets the value of r1 to the value of the stat. get a full list [[here|stats]]. this command is how all input is read, and unless i accidentally forget, there will be no hidden stats.
 #### `plt` (plot)
-usage: `plt <r1> <r2> <r3>`<br>
+usage: `plt <r x> <r y> <r/l c>`<br>
 cost: 1 cycle<br>
-plots a pixel on screen at the co-ordinates r1,r2 of colour r3.
+plots a pixel on screen at the co-ordinates x,y of colour c.
+#### `rst` (reset)
+usage: `rst <r x> <r y> <r c>`<br>
+the last register basically does nothing but you still have to put it there for now. this draws nothing but updates the last position used by `lne`, `rct` and `frc`
 #### `lne` (line)
-usage: `lne <r1> <r2> <colour> [reset/start]`<br>
+usage: `lne <r x> <r y> <r c>`<br>
 cost: 1+w*h/64 cycles<br>
-the line draws from the last position to the current position, by putting `reset` or `start` at the end of the operation, nothing is drawn, but the last position is  still updated.
+the line draws from the last position to x,y of color c.
 #### `rct` (rectangle)
-usage: `rct <r1> <r2> <colour> [reset/start]`<br>
+usage: `rct <r x> <r y> <r c>`<br>
 cost: 1+w+h cycles<br>
 same behavior essentially as `lne`, draws the outline of a rectangle.
 #### `frc` (filled rectangle)
-usage: `frc <r1> <r2> <colour> [reset/start]`<br>
+usage: `frc <r x> <r y> <r c>`<br>
 cost: 1+w*h/16 cycles<br>
 same behavior as `rct`, drawing a filled rectangle.
+#### `crc` (circle)
+usage: `crc <r x> <r y> <r r> <r/l c>`<br>
+cost: r^2/8+10<br>
+draws the outline of a circle at x,y, with radius r and colour c.
+#### `fcc` (filled circle)
+usage: `fcc <r x> <r y> <r r> <r/l c>`<br>
+cost: r^2*2+20
 #### `flp` (flip)
 usage: `flp`<br>
 cost: all remaining cycles<br>
