@@ -9,3 +9,6 @@ want to get a quick reference on programming this thing?
 need a rundown of editor usage?
 * [[code|https://github.com/chipsams/femto-4/wiki/editors#code-editor]]
 * [[sprites|sprite-editor]]
+
+want to ask questions directly to me?
+[[join the discord!|https://discord.com/channels/966031778936676383/966032264460922882]]
