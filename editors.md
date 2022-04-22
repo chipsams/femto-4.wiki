@@ -6,4 +6,4 @@ if on a line there is a colon, the editor will shift that line back so that the 
 click the right of the red top bar to compile & run your code. any invalid lines will simply be skipped, and this has the unfortunate side effect of also ignoring label definitions on that line. for the time being, you must always have a valid instruction after a label.
 if at any point you wish to stop your code, simply hit backspace and you will be returned to the code editor.
 
-**warning: for ease of development, escape is bound to "close everything instantly without saving", so be careful!**
+**warning: for ease of development, escape is bound to "close everything without saving", so be careful!**
