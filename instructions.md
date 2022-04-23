@@ -1,22 +1,25 @@
 **all costs can be higher in the case of some [[registers]]!**
 ### maths-y stuff
-#### `sub/add` (add/subtract)
+#### `sub/add/mul/div` (add/subtract/multiply/divide)
 usage: `sub/add <r1> <r2> <r3>`<br>
 cost: 1 cycle<br>
-addition/subtraction command.<br>
-r3 = r1 +/- r2
+maths commands.<br>
+r3 = r1 +/-/*// r2
 #### `adc` (add constant)
-usage: `adc <r1> <sign> <value>`<br>
+usage: `adc <r1> [sign] <value>`<br>
 cost: 1 cycle<br>
-value can be 0-255 (outside of this range is undefined behavior).
-
+value can be 0-255 (outside of this range is undefined behavior)
+#### `ldc` (load constant)
+usage: `ldc <r1> [sign] <value>`<br>
+cost: 1 cycle<br>
+loads a constant value into r1. this has a substantially larger max size than `adc`
 
 ### conditions/jumps
 #### `jmp` (jump)
 usage: `jmp <label>`<br>
 cost: 0.5 cycles<br>
 simply jumps unconditionally to execute at the given label (note that a label on an invalid line will not be tracked!)
-examples:
+examples:<br>
 draw a red diagonal line.
 ```
 adc c +1
@@ -87,6 +90,10 @@ draws the outline of a circle at x,y, with radius r and colour c.
 #### `fcc` (filled circle)
 usage: `fcc <r x> <r y> <r r> <r/l c>`<br>
 cost: r^2*2+20
+#### `spr` (sprite)
+usage: `spr <r/n sp> <r x> <r y>`<br>
+cost: 8<br>
+sprites go from 0-15 in a row, then the next row goes 16-31.
 #### `flp` (flip)
 usage: `flp`<br>
 cost: all remaining cycles<br>
