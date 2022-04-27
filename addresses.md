@@ -10,6 +10,6 @@ last draw x     |`0x352____`|for `lne`, `rct`, `frc`, etc. (theres a stat for th
 last draw y     |`0x353____`|^
 stack pointer   |`0x35f____`|can effectively be used as stack height, but theres a stat for that, why waste bytes?
 stack           |`0x360-3ff`|
-sprites         |`0x400-7ff`|remember that each byte is 4 pixels on screen.
+sprites         |`0x400-7ff`|remember that each byte is 4 pixels on screen. (or 8 in hires mode!)
 screen          |`0x800-aff`|
 code            |`0xb00-fff`|(if you wanna self-modify some code, although i'd not reccomend it, as there is currently 0 bit maths.)
