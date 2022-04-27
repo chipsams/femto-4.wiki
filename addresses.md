@@ -1,6 +1,6 @@
 name|address|description
 ---|---|---
-hi res          |`0x343____`|through some dark wizardry, turns 1 pixel into two, halving the colour depth. hope you can find something cool to do with this! (also its a config option, in case you want to edit code with more horizontal space)
+hi res          |`0x343____`|through some dark wizardry, when set to 1 it turns 1 pixel into two, halving the colour depth. hope you can find something cool to do with this! (also its a config option, in case you want to edit code with more horizontal space)
 print cursor x  |`0x344____`|the x used by `print` (not yet implemented)
 print cursor y  |`0x345____`|the y used by `print` (not yet implemented)
 screen pal      |`0x346-349`|does not effect the screen, but does allow for accessing the many secret colours.
