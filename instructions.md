@@ -91,8 +91,8 @@ draws the outline of a circle at x,y, with radius r and colour c.
 usage: `fcc <r x> <r y> <r r> <r/l c>`<br>
 cost: r^2*2+20
 #### `spr` (sprite)
-usage: `spr <r/n sp> <r x> <r y>`<br>
-cost: 8<br>
+usage: `spr <r/n sp> <r x> <r y> [r/n w] [r/n h] [r/true/false flipx] [r/true/false flipy]`<br>
+cost: w*h*8+10 cycles<br>
 sprites go from 0-15 in a row, then the next row goes 16-31.
 #### `flp` (flip)
 usage: `flp`<br>
