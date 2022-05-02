@@ -6,5 +6,5 @@ condition register. for the most part works like a general purpouse register, bu
 #### stka/stk
 stack register. reads are pops, writes are pushes. (the stack is contained within memory, see the wiki page on memory for more)<br>
 **warning: no safety as of yet for pushing past the maximum size, will start to overwrite other portions of memory**
-### stkb
+#### stkb
 similar to stka, but occupies a different memory position.
