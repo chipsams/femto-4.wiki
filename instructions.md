@@ -13,6 +13,14 @@ value can be 0-255 (outside of this range is undefined behavior)
 usage: `ldc <r1> [sign] <value>`<br>
 cost: 1 cycle<br>
 loads a constant value into r1. this has a substantially larger max size than `adc`
+#### `mov` (move)
+usage: `mov r1 r2`<br>
+cost: 1 cycle<br>
+sets r2 to the value of r1.
+#### `swp` (swap)
+usage: `swp r1 r2`<br>
+cost: 1 cycle<br>
+sets r1 to r2 and r2 to r1
 
 ### conditions/jumps
 #### `jmp` (jump)
