@@ -98,6 +98,19 @@ sprites go from 0-15 in a row, then the next row goes 16-31.
 usage: `flp`<br>
 cost: all remaining cycles<br>
 ends the current frame. good practice to ensure that only complete frames are drawn, however if cpu goes overbudget then partial frames may still be displayed.
+#### `tpal` (transparent pallette)
+if 1, the colour is drawn in `spr` calls, if 0, it isn't.
+```
+ldc c 1
+tpal 0 c
+```
+would make sprites not have any transparency at all, as colour 0 is initialized to 0.
+(registers won't work for the pallete index)
+#### `spal` (screen pallette)
+identical to tpal exept for the screen pallette.
+#### `pal` (draw pallette)
+remaps all draw calls colours.
+
 ### memory magic
 #### `pek` (peek)
 usage: `pek <address/r> <r>`
