@@ -16,5 +16,7 @@ drawing |
 `print_y`| see above ^
 other |
 `cpu`| returns the remaining cpu budget for this frame.
-`stk_size`| returns the number of items on the stack.
-`stk_peek`| returns the top of the stack.
+`stk_a_size`| returns the number of items on the second stack.
+`stk_a_peek`| returns the top of the first stack.
+`stk_b_size`| ^ but for `stkb`
+`stk_b_peek`| ^
