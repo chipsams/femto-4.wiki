@@ -6,9 +6,9 @@ inputs |
 `btn_z/x/c`| returns if the given key is down
 `mouse_x` | returns the mouse x position in femto pixels, or -1 if it isn't on screen.
 `mouse_y` | returns the mouse y position in femto pixels, or -1 if it isn't on screen.
-`mouse_lb` | returns the state of the left mouse button as a value either 0 or 1.
-`mouse_mb` | returns the state of the middle mouse button as a value either 0 or 1.
-`mouse_rb` | returns the state of the right mouse button as a value either 0 or 1.
+`mouse_lb` | returns the state of the left mouse button as a value, either 0 or 1.
+`mouse_mb` | returns the state of the middle mouse button as a value, either 0 or 1.
+`mouse_rb` | returns the state of the right mouse button as a value, either 0 or 1.
 drawing |
 `last_x` | returns the last drawing position used by [[lne|https://github.com/chipsams/femto-4/wiki/instructions#lne-line]], [[rct|https://github.com/chipsams/femto-4/wiki/instructions#rct-rectangle]] and [[frc|https://github.com/chipsams/femto-4/wiki/instructions#frc-filled-rectangle]]
 `last_y` | see above ^
@@ -20,3 +20,5 @@ other |
 `stk_a_peek`| returns the top of the first stack.
 `stk_b_size`| ^ but for `stkb`
 `stk_b_peek`| ^
+`rnd`       | returns a random number between 0 and 1.
+`rnd_byte`  | returns a random integer between 0 and 255.
