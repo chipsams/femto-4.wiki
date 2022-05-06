@@ -1,3 +1,17 @@
+## terminal
+`load [filename]`<br>
+loads the file from `%appdata%/femto-4/carts`, if no filename is specified it can be assumed to be the last one loaded, which is good for external editors i think?<br>
+`save [filename]`<br>
+same rules as the above, basically. if the extension is not either `.f4.png` or `.f4`, a `.f4` extension is appended automatically. to include spaces, surround the filename in quotes.
+`help [commands/the name of the command]`
+`help commands`<br>
+lists all commands.
+`help <command name>`
+prints out a basic description of the command.
+`echo [text] [...`
+prints the input string
+
+
 ## code editor
 selecting is done with shift & click or shift and move with the arrow keys. i'd reccomend the arrow keys option as its not riddled with wierdness.<br>
 use ctrl+c to copy, and ctrl+v to paste. as far as i can tell, this should be fine 100% of the time, let me know if it isn't. ctrl+x copies then cuts. ctrl+a selects all text in the code editor.<br>
