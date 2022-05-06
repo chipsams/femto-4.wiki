@@ -1,4 +1,5 @@
 ## terminal
+hit escape to switch between here and the editors, or to quit out of a currently running program. (don't hold it, though, thats still bound to close if you hold it for 3/4ths of a second)
 `load [filename]`<br>
 loads the file from `%appdata%/femto-4/carts`, if no filename is specified it can be assumed to be the last one loaded, which is good for external editors i think?<br>
 `save [filename]`<br>
