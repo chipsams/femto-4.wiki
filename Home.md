@@ -7,6 +7,7 @@ want to get a quick reference on programming this thing?
 * [[registers]]
 
 need a rundown of editor usage?
+* [[terminal|https://github.com/chipsams/femto-4/wiki/editors#terminal]]
 * [[code|https://github.com/chipsams/femto-4/wiki/editors#code-editor]]
 * [[sprites|sprite-editor]]
 
