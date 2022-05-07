@@ -72,6 +72,9 @@ tst not a ~= a  #1
 usage: `stt <stat> <r1>`
 cost: 10 cycles<br>
 sets the value of r1 to the value of the stat. get a full list [[here|stats]]. this command is how all input is read, and unless i accidentally forget, there will be no hidden stats.
+#### `cls` (clear screen)
+usage: `cls <r/n c>`<br>
+clears the screen to the given colour
 #### `plt` (plot)
 usage: `plt <r x> <r y> <r/l c>`<br>
 cost: 1 cycle<br>
