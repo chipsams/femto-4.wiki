@@ -14,14 +14,33 @@ usage: `ldc <r1> [sign] <value>`<br>
 cost: 1 cycle<br>
 loads a constant value into r1. this has a substantially larger max size than `adc`
 #### `mov` (move)
-usage: `mov r1 r2`<br>
+usage: `mov <r1> <r2>`<br>
 cost: 1 cycle<br>
 sets r2 to the value of r1.
 #### `swp` (swap)
-usage: `swp r1 r2`<br>
+usage: `swp <r1> <r2>`<br>
 cost: 1 cycle<br>
-sets r1 to r2 and r2 to r1
-
+sets r1 to r2 and r2 to r1.
+#### `lob` (load object, although i'm not sure thats accurate?)
+usage: `lob <addr r/n> <format> [mode] <reg r> [reg r] [reg r] ...<br>
+cost: 1 cycle<br>
+a versatile command, i think! can allocate up to 8 registers in a single command, mapping them to a memory address.
+format:
+| name | femto | range |
+| :--  | :---- | :--------- |
+|unsigned byte | `u8` | `   0 -  255` |
+|signed byte   | `s8` | `-128 -  127`|
+|number        | `n ` | i don't remember the range, but its a double so it should be pretty good. 8 bytes wide, and a floating point. |
+examples:
+make register `c` into a stack identical to a standard femto stack, located at `0x3000`:
+`lob 0x3000 u8 stk c`
+note that stacks do not currently have any spacing rules, and therefore you should really only be using 1 register in a `lob` command.
+load both x and y as floats from memory at `0x3400`:
+`lob 0x3400 n x y`
+y would be at `0x3408` here.
+mess with code in horrible unpredictable ways:
+`lob 0x0 n reg a b c x y t stka stkb`
+now every single register setting will mess with a lot of bytes of code, have fun.
 ### conditions/jumps
 #### `jmp` (jump)
 usage: `jmp <label>`<br>
