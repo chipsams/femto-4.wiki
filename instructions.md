@@ -1,4 +1,3 @@
-**all costs can be higher in the case of some [[registers]]!**
 ### maths-y stuff
 #### `sub/add/mul/div` (add/subtract/multiply/divide)
 usage: `sub/add <r1> <r2> <r3>`<br>
@@ -31,15 +30,17 @@ format:
 |unsigned byte | `u8` | `   0 -  255` |
 |signed byte   | `s8` | `-128 -  127`|
 |number        | `n ` | i don't remember the range, but its a double so it should be pretty good. 8 bytes wide, and a floating point. |
-examples:
-make register `c` into a stack identical to a standard femto stack, located at `0x3000`:
-`lob 0x3000 u8 stk c`
-note that stacks do not currently have any spacing rules, and therefore you should really only be using 1 register in a `lob` command.
-load both x and y as floats from memory at `0x3400`:
-`lob 0x3400 n x y`
-y would be at `0x3408` here.
-mess with code in horrible unpredictable ways:
-`lob 0x0 n reg a b c x y t stka stkb`
+
+
+examples:<br>
+make register `c` into a stack identical to a standard femto stack, located at `0x3000`:<br>
+`lob 0x3000 u8 stk c`<br>
+note that stacks do not currently have any spacing rules, and therefore you should really only be using 1 register in a `lob` command in `stk` mode.<br>
+load both x and y as floats from memory at `0x3400`:<br>
+`lob 0x3400 n x y`<br>
+y would be at `0x3408` here.<br>
+mess with code in horrible unpredictable ways:<br>
+`lob 0x0 n reg a b c x y t stka stkb`<br>
 now every single register setting will mess with a lot of bytes of code, have fun.
 ### conditions/jumps
 #### `jmp` (jump)
