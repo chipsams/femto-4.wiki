@@ -154,9 +154,11 @@ reads from memory at the given address as an unsigned byte.<br>
 see the [[address map|addresses]] here!
 #### `mset` (memory set)
 usage: `mset <target address/r> <value n/r> <span n/r>`<br>
+cost: 1 + span/8 cycles<br>
 set every value from the `target` address to before the `target` address + `span` to the value given.
 #### `mcpy` (memory copy)
 usage: `mcpy <from address/r> <to address/r> <span n/r>`<br>
+cost: 1 + span/4 cycles<br>
 moves a chunk of memory from `from` of width `span` to `to`. the full operation happens "at once", and will not conflict with the area the data is being taken from. (e.g. you could memcpy an area one byte forward without it failing)
 ### misc
 #### `deb` (debug)
