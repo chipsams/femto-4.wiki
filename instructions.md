@@ -73,6 +73,21 @@ adc y +1
 flp
 jmp skp
 ```
+#### `fun` (function call)
+usage: `fun [stack a/b] <label>`<br>
+cost: 0.5 cycles<br>
+jumps to a label, but also has the side effect of pushing the current address to stkb (or stack a if specified), as two bytes. best hope stkb is actually a stack of u8's!<br>
+`fun a my_function` (pushes current pc to the A stack)<br>
+`fun b my_function` (pushes current pc to the B stack)<br>
+`fun my_function` (pushes current pc to the B stack)<br>
+#### `cfn` (conditional function call)
+usage: `cfn [stack] <label>`<br>
+cost: 0.5 cycles<br>
+similar behavior to `cjp`, but also does the stack thing that `fun` does.
+#### `ret` (return)
+usage `ret [stack a/b]`<br>
+cost: 1 cycle<br>
+pops two numbers off the specified stack, and jumps to that address. 
 #### `tst` (test)
 usage: `tst [!/not] <r1> <cond> <r2>`<br>
 cost: 0.5 cycles<br>
