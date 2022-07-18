@@ -1,3 +1,2 @@
-#### pure lua bitwise maths
-[[https://github.com/AlberTajuelo/bitop-lua]]
-(used in an ill fated web support attempt)
+#### sound effects generation
+[[https://github.com/nucular/sfxrlua]]
