@@ -16,4 +16,4 @@ stack pointer b |`1f00_____`|
 stack b         |`1f01-1fff`|
 sprites         |`2000-22ff`|remember that each byte is 4 pixels on screen. (or 8 in hires mode!)
 screen          |`2300-25ff`|
-audio           |`2600-29ff`|this is a range of values which can be pointed to to change the channels pitch & volume. see [[audio]] for info
+audio           |`2600-29ff`|this is a range of values which can be pointed to to change the channels pitch & volume. the audio format isn't great at the moment, but relatively simple to work with: 4 bits to pitch, 4 to volume. this means each byte in each 4 byte block corresponds to a channel.
