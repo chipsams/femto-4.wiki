@@ -1,13 +1,20 @@
 ### maths-y stuff
 #### `sub/add/mul/div` (add/subtract/multiply/divide)
-usage: `sub/add <r1> <r2> <r3>`<br>
+usage: `sub/add/mul/div <r1> <r2> <r3>`<br>
 cost: 1 cycle<br>
-maths commands.<br>
-r3 = r1 +/-/*// r2
+preforms the operation on r1 and r2, stores the results in r3.
+#### `xor/and/bor` (bitwise xor/and/or)
+cost: 1 cycle<br>
+basically identical in function to the maths operators in syntax.
+#### `shf` (bitshift)
+usage: `shf <r1> <r2> <r3>`<br>
+cost: 1 cycle<br>
+negative r2 means shift right, positive means shift left.<br>
+basically identical in function to the maths operators in syntax.
 #### `adc` (add constant)
 usage: `adc <r1> [sign] <value>`<br>
 cost: 1 cycle<br>
-value can be 0-255 (outside of this range is undefined behavior)
+value can be 0-255 (outside of this range is undefined behavior, but it does just wrap around in the current version of femto.)
 #### `ldc` (load constant)
 usage: `ldc <r1> [sign] <value>`<br>
 cost: 1 cycle<br>
