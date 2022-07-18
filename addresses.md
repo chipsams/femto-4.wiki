@@ -9,9 +9,11 @@ last draw y     |`1a04_____`|^
 screen pal      |`1a10-1b13`|does not effect the screen, but does allow for accessing the many secret colours.
 draw pal        |`1a14-1a17`|remaps most draw calls.
 transparency pal|`1a18-1a1b`|if any of these values are > 0, then the colour is drawn in `spr` calls.
+audio pointer   |`1a20_____`|this value is multiplied by 4 and interpreted as an offset from 0x2600, the audio start.
 stack pointer a |`1e00_____`|can effectively be used as stack height, but theres a stat for that, why waste bytes?
 stack a         |`1e01-1eff`|
 stack pointer b |`1f00_____`|
 stack b         |`1f01-1fff`|
 sprites         |`2000-22ff`|remember that each byte is 4 pixels on screen. (or 8 in hires mode!)
 screen          |`2300-25ff`|
+audio           |`2600-29ff`|this is a range of values which can be pointed to to change the channels pitch & volume. see [[audio]] for info
